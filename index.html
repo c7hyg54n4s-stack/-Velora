@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f2eb">
+<title>VELORA – Tvůj vlastní malý svět</title>
+<style>
+:root {
+  --bg:#f7f2eb;
+  --card:#fffdf9;
+  --text:#443b34;
+  --muted:#8b8075;
+  --gold:#b99a70;
+  --line:#e9dfd2;
+  --dark:#74604d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Georgia,'Times New Roman',serif;
+}
+header {
+  text-align:center;
+  padding:25px 15px 18px;
+  background:rgba(255,253,249,.9);
+  border-bottom:1px solid var(--line);
+}
+.logo {
+  font-size:35px;
+  letter-spacing:8px;
+  color:#947653;
+}
+.tagline {
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-top:7px;
+}
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px;
+  background:#fffdf9;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+nav button {
+  flex-shrink:0;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:9px 14px;
+  background:#fff;
+  color:var(--dark);
+  font-size:13px;
+}
+nav button.active {
+  background:var(--dark);
+  color:white;
+}
+main {
+  max-width:760px;
+  margin:auto;
+  padding:18px 14px 45px;
+}
+section {display:none}
+section.active {display:block}
+h1 {
+  font-size:27px;
+  font-weight:normal;
+  margin:12px 0;
+}
+h2 {
+  font-size:20px;
+  font-weight:normal;
+}
+p {line-height:1.6}
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  margin:14px 0;
+  box-shadow:0 4px 16px rgba(90,70,45,.04);
+}
+.hero {
+  text-align:center;
+  padding:35px 20px;
+  background:linear-gradient(145deg,#fffdf9,#eee3d5);
+  border-radius:22px;
+  border:1px solid var(--line);
+}
+.hero .bigV {
+  font-size:75px;
+  color:#b99a70;
+  margin:10px;
+}
+button,.button {
+  cursor:pointer;
+}
+.primary {
+  background:var(--dark);
+  color:white;
+  border:0;
+  padding:12px 19px;
+  border-radius:22px;
+  margin:5px 3px;
+  font-size:14px;
+}
+.secondary {
+  background:#f4ede4;
+  color:var(--dark);
+  border:1px solid var(--line);
+  padding:11px 15px;
+  border-radius:20px;
+  margin:4px;
+}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  margin:7px 0 13px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#fff;
+  color:var(--text);
+  font:15px Arial,sans-serif;
+}
+label {
+  font-size:13px;
+  color:var(--muted);
+}
+.room {
+  min-height:270px;
+  border-radius:20px;
+  padding:22px;
+  text-align:center;
+  background:linear-gradient(145deg,#f0e2d1,#fffaf3);
+  border:1px solid #e3d2bc;
+}
+.room h2 {font-size:25px}
+.room .flower {font-size:40px;margin:12px}
+.profile {
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+.avatar {
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#eadbca;
+  font-size:27px;
+  flex-shrink:0;
+}
+.small {font-size:12px;color:var(--muted)}
+.pill {
+  display:inline-block;
+  background:#f2e9de;
+  color:#806b52;
+  border-radius:15px;
+  padding:5px 9px;
+  margin:3px;
+  font-size:12px;
+}
+.message {
+  background:#f2e9de;
+  padding:11px 14px;
+  border-radius:14px;
+  margin:8px 0;
+  max-width:85%;
+}
+.mine {
+  margin-left:auto;
+  background:#e4d5c2;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+.notice {
+  font:12px Arial,sans-serif;
+  color:#817568;
+  background:#f4eee6;
+  padding:12px;
+  border-radius:10px;
+  line-height:1.5;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VELORA</div>
+  <div class="tagline">TVŮJ VLASTNÍ MALÝ SVĚT</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">Domů</button>
+  <button onclick="showPage('account',this)">Účet</button>
+  <button onclick="showPage('profile',this)">Můj profil</button>
+  <button onclick="showPage('world',this)">Můj svět</button>
+  <button onclick="showPage('discover',this)">Objevuj</button>
+  <button onclick="showPage('random',this)">Propojení</button>
+  <button onclick="showPage('messages',this)">Zprávy</button>
+  <button onclick="showPage('connections',this)">Moje propojení</button>
+  <button onclick="showPage('thoughts',this)">Tajné myšlenky</button>
+  <button onclick="showPage('moments',this)">Společné chvíle</button>
+  <button onclick="showPage('privacy',this)">Soukromí</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+  <div class="hero">
+    <div class="bigV">V</div>
+    <h1>Vítej ve VELORA</h1>
+    <p>Místo, kde můžeš být sama sebou.<br>
+    Místo pro nové příběhy, přátelství a propojení.</p>
+    <button class="primary" onclick="showPage('discover')">Objev svůj svět</button>
+  </div>
+  <div class="card">
+    <h2>Tvůj svět. Tvoje pravidla.</h2>
+    <p>VELORA je prostor pro skutečné poznávání lidí, sdílení zájmů a vytváření vlastního malého světa.</p>
+  </div>
+  <div class="card">
+    <h2>✧ Náhodné propojení</h2>
+    <p>Nech se překvapit a objev někoho nového.</p>
+    <button class="secondary" onclick="showPage('random')">Vyzkoušet</button>
+  </div>
+  <div class="card">
+    <h2>♡ Najdi své lidi</h2>
+    <p>Objevuj lidi podle zájmů a společných hodnot.</p>
+    <button class="secondary" onclick="showPage('discover')">Objevovat</button>
+  </div>
+</section>
+
+<section id="account">
+  <h1>Tvůj účet</h1>
+  <div class="card">
+    <p>Vítej ve VELORA. Tato ukázka neprovádí skutečnou registraci.</p>
+    <label>Přezdívka</label>
+    <input id="accountName" placeholder="Vymysli si přezdívku">
+    <label>Věk</label>
+    <input id="accountAge" type="number" placeholder="Věk">
+    <label>E-mail (pouze ukázka – nezadávej skutečný)</label>
+    <input placeholder="ukazka@example.com">
+    <label><input id="adultCheck" type="checkbox" style="width:auto"> Potvrzuji, že je mi alespoň 18 let.</label>
+    <br><br>
+    <button class="primary" onclick="demoAccount()">Pokračovat</button>
+    <p id="accountResult" class="small"></p>
+  </div>
+</section>
+
+<section id="profile">
+  <h1>Můj profil</h1>
+  <div class="card">
+    <label>Přezdívka</label>
+    <input id="nickname" placeholder="Jak ti máme říkat?">
+    <label>Věk</label>
+    <input id="age" type="number" placeholder="Věk">
+    <label>Město</label>
+    <input id="city" placeholder="Například Praha">
+    <label>Něco o mně</label>
+    <textarea id="bio" rows="3" placeholder="Napiš něco o sobě..."></textarea>
+    <label>Moje zájmy</label>
+    <input id="interests" placeholder="Hudba, cestování, knihy...">
+    <label>Co hledám?</label>
+    <select id="looking">
+      <option>Přátelství</option>
+      <option>Nové zážitky</option>
+      <option>Lidi se společnými zájmy</option>
+      <option>Otevřená novým možnostem</option>
+    </select>
+    <label>Jaká jsem osobnost?</label>
+    <select id="personality">
+      <option>Klidná a vnímavá</option>
+      <option>Veselá a energická</option>
+      <option>Kreativní a zasněná</option>
+      <option>Dobrodružná</option>
+      <option>Společenská</option>
+    </select>
+    <button class="primary" onclick="saveProfile()">Uložit ukázkový profil</button>
+    <p id="profileResult" class="small"></p>
+  </div>
+</section>
+
+<section id="world">
+  <h1>Můj svět</h1>
+  <p>Tvůj osobní pokoj. Zařiď si ho podle sebe.</p>
+  <div class="room" id="myRoom">
+    <div class="flower">✿</div>
+    <h2 id="roomTitle">Můj malý svět</h2>
+    <p id="roomQuote">„Každý příběh začíná malým okamžikem.“</p>
+    <div id="roomMemory"></div>
+  </div>
+  <div class="card">
+    <h2>Zařiď si svůj pokoj</h2>
+    <label>Název pokoje</label>
+    <input id="roomName" placeholder="Například Místo snů">
+    <label>Tvůj citát</label>
+    <input id="quote" placeholder="Věta, která tě vystihuje">
+    <label>Barva pokoje</label>
+    <select id="roomColor">
+      <option value="linear-gradient(145deg,#f0e2d1,#fffaf3)">Champagne</option>
+      <option value="linear-gradient(145deg,#e9dfd1,#faf7f1)">Ivory</option>
+      <option value="linear-gradient(145deg,#e4d5c6,#f5e9dd)">Béžová</option>
+      <option value="linear-gradient(145deg,#e8dce2,#faf2f5)">Jemná růžová</option>
+      <option value="linear-gradient(145deg,#dce5df,#f5f8f4)">Jemná zelená</option>
+    </select>
+    <label>Vzpomínka</label>
+    <textarea id="memory" placeholder="Napiš svou oblíbenou vzpomínku..."></textarea>
+    <label>Malá dekorace</label>
+    <select id="decoration">
+      <option>✿ Květiny</option>
+      <option>♡ Srdce</option>
+      <option>☾ Měsíc</option>
+      <option>✧ Hvězdy</option>
+      <option>❀ Růže</option>
+    </select>
+    <label>Viditelnost pokoje</label>
+    <select id="visibility">
+      <option>Pouze pro mě</option>
+      <option>Veřejný náhled (ukázka)</option>
+    </select>
+    <button class="primary" onclick="decorateRoom()">Uložit vzhled pokoje</button>
+  </div>
+</section>
+
+<section id="discover">
+  <h1>Objevuj</h1>
+  <p>Možná právě tady najdeš někoho, kdo má podobný svět jako ty.</p>
+  <div class="card">
+    <label>Hledat podle města</label>
+    <input id="filterCity" placeholder="Město">
+    <label>Hledat podle zájmu</label>
+    <input id="filterInterest" placeholder="Například hudba">
+    <button class="secondary" onclick="filterPeople()">Filtrovat</button>
+    <button class="secondary" onclick="filterPeople(true)">Zobrazit všechny</button>
+  </div>
+  <div id="peopleList"></div>
+</section>
+
+<section id="random">
+  <h1>Náhodné propojení</h1>
+  <div class="hero">
+    <div class="bigV">✧</div>
+    <h2>Nech se překvapit</h2>
+    <p>Někdy ta nejhezčí setkání přijdou nečekaně.</p>
+    <button class="primary" onclick="randomPerson()">Najít propojení</button>
+    <div id="randomResult"></div>
+  </div>
+</section>
+
+<section id="messages">
+  <h1>Zprávy</h1>
+  <div class="card">
+    <p class="small">Ukázková konverzace – zprávy se nikam neposílají.</p>
+    <div id="chat">
+      <div class="message">Ahoj! Vítej ve VELORA. ✨</div>
+    </div>
+    <input id="chatInput" placeholder="Napiš zprávu...">
+    <button class="primary" onclick="sendMessage()">Odeslat ukázkovou zprávu</button>
+  </div>
+</section>
+
+<section id="connections">
+  <h1>Moje propojení</h1>
+  <div class="card">
+    <p>Tady se v budoucnu budou zobrazovat lidé, se kterými se propojíš.</p>
+    <div id="connectionList"><p class="small">Zatím tu nemáš žádná ukázková propojení.</p></div>
+  </div>
+</section>
+
+<section id="thoughts">
+  <h1>Tajné myšlenky</h1>
+  <div class="card">
+    <p>Místo pro myšlenky, které chceš sdílet anonymně.</p>
+    <textarea id="thoughtInput" rows="4" placeholder="Co máš právě na srdci?"></textarea>
+    <button class="primary" onclick="addThought()">Sdílet ukázkovou myšlenku</button>
+    <div id="thoughtList"></div>
+    <p class="notice">Toto je pouze soukromá ukázka v prohlížeči. Skutečná anonymita a moderování zatím nejsou zajištěny.</p>
+  </div>
+</section>
+
+<section id="moments">
+  <h1>Společné chvíle</h1>
+  <p>Místa, kde se lidé mohou potkávat a sdílet zážitky.</p>
+  <div class="card">
+    <h2>☕ Klidné rozhovory</h2>
+    <p>Prostor pro příjemné povídání.</p>
+    <button class="secondary" onclick="alert('Toto je zatím pouze ukázka aktivity.')">Prohlédnout</button>
+  </div>
+  <div class="card">
+    <h2>🎨 Kreativní svět</h2>
+    <p>Sdílej inspiraci, nápady a tvorbu.</p>
+    <button class="secondary" onclick="alert('Toto je zatím pouze ukázka aktivity.')">Prohlédnout</button>
+  </div>
+  <div class="card">
+    <h2>🌙 Večerní setkání</h2>
+    <p>Prostor pro klidné večerní rozhovory.</p>
+    <button class="secondary" onclick="alert('Toto je zatím pouze ukázka aktivity.')">Prohlédnout</button>
+  </div>
+</section>
+
+<section id="privacy">
+  <h1>Soukromí a bezpečí</h1>
+  <div class="card">
+    <h2>♡ Tvoje bezpečí je důležité</h2>
+    <p>Ve skutečné VELORA chceme nabídnout kontrolu nad tím, kdo vidí tvůj profil a tvůj svět.</p>
+    <p>Plánované funkce:</p>
+    <ul>
+      <li>Účty pouze pro osoby starší 18 let.</li>
+      <li>Možnost blokovat uživatele.</li>
+      <li>Možnost nahlásit nevhodné chování.</li>
+      <li>Kontrola viditelnosti osobního pokoje.</li>
+      <li>Ochrana osobních údajů a polohy.</li>
+      <li>Moderování sdíleného obsahu.</li>
+    </ul>
+    <button class="secondary" onclick="alert('Ukázka: skutečné blokování zatím není aktivní.')">Vyzkoušet blokování</button>
+    <button class="secondary" onclick="alert('Ukázka: skutečné nahlašování zatím není aktivní.')">Nahlásit problém</button>
+    <p class="notice">Pozor: tato ukázka neposkytuje skutečnou ochranu ani moderování. Nesdílej zde citlivé údaje.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  VELORA · Tvůj vlastní malý svět<br><br>
+  Vytvořeno s jemností a láskou ✧
+</footer>
+
+<script>
+const people = [
+ {name:"Sofie",age:25,city:"Praha",interest:"Knihy, cestování",personality:"Kreativní a zasněná",emoji:"🌷"},
+ {name:"Adam",age:28,city:"Brno",interest:"Hudba, sport",personality:"Veselý a energický",emoji:"☀️"},
+ {name:"Ema",age:23,city:"Ostrava",interest:"Umění, příroda",personality:"Klidná a vnímavá",emoji:"🌿"},
+ {name:"David",age:30,city:"Praha",interest:"Filmy, fotografie",personality:"Dobrodružný",emoji:"🌙"}
+];
+
+let connections = [];
+
+function showPage(id,btn) {
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn) btn.classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function demoAccount() {
+ const age=Number(document.getElementById("accountAge").value);
+ const ok=document.getElementById("adultCheck").checked;
+ const name=document.getElementById("accountName").value.trim();
+ const result=document.getElementById("accountResult");
+ if(!name || !age) {
+  result.textContent="Vyplň přezdívku a věk.";
+ } else if(age<18 || !ok) {
+  result.textContent="Tato ukázka je určena pouze dospělým od 18 let.";
+ } else {
+  result.textContent="Děkujeme, "+name+"! Ukázkový účet je připraven.";
+ }
+}
+
+function saveProfile() {
+ const name=document.getElementById("nickname").value.trim();
+ if(!name) {
+  document.getElementById("profileResult").textContent="Nejdříve vyplň přezdívku.";
+  return;
+ }
+ document.getElementById("profileResult").textContent="Ukázkový profil "+name+" je připraven. Změny nejsou odeslány na server.";
+}
+
+function decorateRoom() {
+ const title=document.getElementById("roomName").value.trim() || "Můj malý svět";
+ const quote=document.getElementById("quote").value.trim() || "Každý příběh začíná malým okamžikem.";
+ const memory=document.getElementById("memory").value.trim();
+ const color=document.getElementById("roomColor").value;
+ const decoration=document.getElementById("decoration").value;
+ const room=document.getElementById("myRoom");
+ room.style.background=color;
+ document.getElementById("roomTitle").textContent=title;
+ document.getElementById("roomQuote").textContent="„"+quote+"“";
+ room.querySelector(".flower").textContent=decoration;
+ document.getElementById("roomMemory").textContent=memory ? "♡ "+memory : "";
+ alert("Vzhled pokoje se změnil v této ukázce.");
+}
+
+function renderPeople(list) {
+ const target=document.getElementById("peopleList");
+ target.innerHTML="";
+ if(!list.length) {
+  target.innerHTML="<div class='card'>Nikdo nebyl nalezen. Zkus jiné hledání.</div>";
+  return;
+ }
+ list.forEach(person=>{
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+   <div class="profile">
+    <div class="avatar">${person.emoji}</div>
+    <div><strong>${person.name}</strong>, ${person.age}<br>
+    <span class="small">${person.city}</span></div>
+   </div>
+   <p>${person.interest}</p>
+   <span class="pill">${person.personality}</span><br>
+   <button class="secondary">Propojit se</button>
+   <button class="secondary">Můj svět</button>`;
+  card.querySelectorAll("button")[0].onclick=()=>connect(person);
+  card.querySelectorAll("button")[1].onclick=()=>alert("Toto je pouze ukázka osobního pokoje.");
+  target.appendChild(card);
+ });
+}
+
+function filterPeople(all=false) {
+ const city=all?"":document.getElementById("filterCity").value.toLowerCase();
+ const interest=all?"":document.getElementById("filterInterest").value.toLowerCase();
+ renderPeople(people.filter(p=>
+  p.city.toLowerCase().includes(city) &&
+  p.interest.toLowerCase().includes(interest)
+ ));
+}
+
+function randomPerson() {
+ const person=people[Math.floor(Math.random()*people.length)];
+ document.getElementById("randomResult").innerHTML=
+ `<div class="card"><div class="avatar" style="margin:auto">${person.emoji}</div>
+ <h2>${person.name}, ${person.age}</h2>
+ <p>${person.city} · ${person.interest}</p>
+ <button class="primary" id="randomConnect">Propojit se</button></div>`;
+ document.getElementById("randomConnect").onclick=()=>connect(person);
+}
+
+function connect(person) {
+ if(!connections.some(p=>p.name===person.name)) connections.push(person);
+ renderConnections();
+ alert("Ukázkové propojení s "+person.name+" bylo přidáno.");
+}
+
+function renderConnections() {
+ const target=document.getElementById("connectionList");
+ target.innerHTML="";
+ if(!connections.length) {
+  target.innerHTML="<p class='small'>Zatím tu nemáš žádná ukázková propojení.</p>";
+  return;
+ }
+ connections.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="card profile";
+  div.innerHTML=`<div class="avatar">${p.emoji}</div><div><strong>${p.name}</strong><br><span class="small">${p.city}</span></div>`;
+  target.appendChild(div);
+ });
+}
+
+function sendMessage() {
+ const input=document.getElementById("chatInput");
+ const value=input.value.trim();
+ if(!value) return;
+ const div=document.createElement("div");
+ div.className="message mine";
+ div.textContent=value;
+ document.getElementById("chat").appendChild(div);
+ input.value="";
+}
+
+function addThought() {
+ const input=document.getElementById("thoughtInput");
+ const value=input.value.trim();
+ if(!value) return;
+ const div=document.createElement("div");
+ div.className="card";
+ div.textContent="✧ "+value;
+ document.getElementById("thoughtList").prepend(div);
+ input.value="";
+}
+
+renderPeople(people);
+</script>
+</body>
+</html>
